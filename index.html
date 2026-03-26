@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Конвертер валют (V2)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Конвертер валют (V2)</h1>
+
+      <form id="converterForm" class="converter" autocomplete="off">
+        <div class="field">
+          <label for="amount">Сумма</label>
+          <input
+            id="amount"
+            name="amount"
+            type="text"
+            inputmode="decimal"
+            placeholder="Например, 100"
+            required
+          />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="fromCurrency">Из</label>
+            <select id="fromCurrency" name="fromCurrency" required>
+              <option value="USD" selected>USD</option>
+              <option value="EUR">EUR</option>
+              <option value="RUB">RUB</option>
+              <option value="GBP">GBP</option>
+              <option value="JPY">JPY</option>
+              <option value="CNY">CNY</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="toCurrency">В</label>
+            <select id="toCurrency" name="toCurrency" required>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="RUB" selected>RUB</option>
+              <option value="GBP">GBP</option>
+              <option value="JPY">JPY</option>
+              <option value="CNY">CNY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rate">Курс (1 из = N в)</label>
+          <input
+            id="rate"
+            name="rate"
+            type="text"
+            inputmode="decimal"
+            placeholder="Например, 90"
+            required
+          />
+        </div>
+
+        <div class="actions">
+          <button id="swapBtn" type="button">Поменять местами</button>
+          <button id="convertBtn" type="button">Конвертировать</button>
+        </div>
+
+        <div id="result" class="result" aria-live="polite"></div>
+        <div id="error" class="error" aria-live="assertive"></div>
+      </form>
+
+      <p class="hint">
+        Введите сумму и курс. Нажмите «Конвертировать» — результат появится ниже.
+      </p>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
+
